@@ -4,7 +4,4 @@ numpy>=1.21
 Pillow>=9.0
 PyYAML>=6.0
 tqdm>=4.60
-thop>=0.1.1
-lpips>=0.1.4
 pyiqa>=0.1.9
-pytorch-fid>=0.3.0

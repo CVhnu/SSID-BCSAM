@@ -1,0 +1,36 @@
+{
+  "epoch": 16,
+  "iterations": 2720,
+  "metrics": {
+    "avg_psnr": 20.41495277974513,
+    "avg_ssim": 0.5488543315464026,
+    "num_images": 308,
+    "per_set": [
+      {
+        "avg_psnr": 20.616586920502897,
+        "avg_ssim": 0.5289361829107458,
+        "input_dir": "./examples/input/RRSHID/thin_fog/val/hazy",
+        "name": "thin",
+        "num_images": 77,
+        "target_dir": "./examples/input/RRSHID/thin_fog/val/GT"
+      },
+      {
+        "avg_psnr": 20.37804212817898,
+        "avg_ssim": 0.5519983612678268,
+        "input_dir": "./examples/input/RRSHID/moderate_fog/val/hazy",
+        "name": "moderate",
+        "num_images": 154,
+        "target_dir": "./examples/input/RRSHID/moderate_fog/val/GT"
+      },
+      {
+        "avg_psnr": 20.287139942119648,
+        "avg_ssim": 0.562484420739211,
+        "input_dir": "./examples/input/RRSHID/thick_fog/val/hazy",
+        "name": "thick",
+        "num_images": 77,
+        "target_dir": "./examples/input/RRSHID/thick_fog/val/GT"
+      }
+    ]
+  },
+  "saved_at": "2026-10-09 16:16:43"
+}

@@ -1,0 +1,168 @@
+{
+  "paths": {
+    "ssid_code_root": "..",
+    "iqa_pytorch_root": "../external/IQA-PyTorch",
+    "output_root": "outputs/SSID_CAB_CSAM_bs32_RRSHID_LHID_PSNR_SSIM_FSIM"
+  },
+  "runtime": {
+    "device": "cuda:0"
+  },
+  "models": {
+    "ssid_cab_csam": {
+      "module_file": "model_cab_csam_l1_evalfix.py",
+      "class_name": "DehazeNet",
+      "constructor": "config",
+      "config_path": "configs/latest.yaml",
+      "config_overrides": {
+        "use_csam": true,
+        "csam_hidden_channels": 24,
+        "csam_gamma_init": 0.005,
+        "csam_gamma_max": 0.08,
+        "csam_aux_w": 0.5,
+        "csam_color_w": 0.5,
+        "csam_luma_w": 0.25,
+        "inference_only": true
+      },
+      "inference_method": "sample",
+      "input_range": "minus1_1",
+      "output_range": "minus1_1",
+      "checkpoint_target": "generator",
+      "generator_attribute": "gen",
+      "strict_load": true
+    }
+  },
+  "checkpoints": [
+    {
+      "label": "best_psnr",
+      "model": "ssid_cab_csam",
+      "path": "weights/ssid_bcsam_bs32_gen_best_psnr.pt",
+      "enabled": true
+    },
+    {
+      "label": "best_ssim",
+      "model": "ssid_cab_csam",
+      "path": "weights/ssid_bcsam_bs32_gen_best_ssim.pt",
+      "enabled": true
+    },
+    {
+      "label": "final",
+      "model": "ssid_cab_csam",
+      "path": "weights/ssid_bcsam_bs32_gen_final_00012160.pt",
+      "enabled": true
+    }
+  ],
+  "inference": {
+    "inference_size": 0,
+    "preserve_input_size": true,
+    "pad_multiple": 8,
+    "use_amp": false,
+    "progress_every": 25,
+    "tile_size": 512,
+    "tile_overlap": 64,
+    "tile_trigger_pixels": 1048576,
+    "tile_min_size": 128,
+    "auto_tile_on_oom": true,
+    "force_tiled": false,
+    "tile_progress": false
+  },
+  "metrics": {
+    "fr_metrics": [
+      "psnr",
+      "ssim",
+      "fsim"
+    ],
+    "nr_metrics": [],
+    "nr_domains": [],
+    "include_exact_paper_metrics_when_available": false,
+    "enable_fid": false,
+    "progress_every": 25
+  },
+  "datasets": [
+    {
+      "name": "RRSHID_thin",
+      "group": "RRSHID",
+      "subset": "thin",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/RRSHID/thin_fog/test/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/RRSHID/thin_fog/test/GT",
+        "examples/input/RRSHID/thin_fog/test/gt",
+        "examples/input/RRSHID/thin_fog/test/clear"
+      ],
+      "pairing_mode": "auto",
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "RRSHID_moderate",
+      "group": "RRSHID",
+      "subset": "moderate",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/RRSHID/moderate_fog/test/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/RRSHID/moderate_fog/test/GT",
+        "examples/input/RRSHID/moderate_fog/test/gt",
+        "examples/input/RRSHID/moderate_fog/test/clear"
+      ],
+      "pairing_mode": "auto",
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "RRSHID_thick",
+      "group": "RRSHID",
+      "subset": "thick",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/RRSHID/thick_fog/test/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/RRSHID/thick_fog/test/GT",
+        "examples/input/RRSHID/thick_fog/test/gt",
+        "examples/input/RRSHID/thick_fog/test/clear"
+      ],
+      "pairing_mode": "auto",
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "LHID_TestA",
+      "group": "LHID",
+      "subset": "TestA",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/LHID_paired_same_name/TestingSet/TestA/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/LHID_paired_same_name/TestingSet/TestA/clear"
+      ],
+      "pairing_mode": "auto",
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "LHID_TestB",
+      "group": "LHID",
+      "subset": "TestB",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/LHID_paired_same_name/TestingSet/TestB/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/LHID_paired_same_name/TestingSet/TestB/clear"
+      ],
+      "pairing_mode": "auto",
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    }
+  ]
+}

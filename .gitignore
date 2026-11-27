@@ -18,34 +18,30 @@ env/
 *.swp
 .DS_Store
 
-# Datasets and experiment outputs
+# Datasets and generated outputs
 examples/input/
 examples/output/
-datasets/
 outputs/
+datasets/
 runs/
 results/
 logs/
-benchmark_logs/
-complexity_logs/
-data/*.h5
-data/*.hdf5
+*.log
 
-# Model weights
+# Model weights: only the curated files in weights/ are tracked
 *.pt
 *.pth
 *.ckpt
 *.onnx
 *.safetensors
-pretrained/
 checkpoints/
+!weights/*.pt
 
 # Archives and local temporary files
 *.zip
 *.tar
 *.tar.gz
 *.7z
-*.log
 *.tmp
 *.bak
 *.bak_*
