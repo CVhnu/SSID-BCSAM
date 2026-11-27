@@ -1,0 +1,42 @@
+{
+  "base_airlight_max_range": [
+    0.75,
+    0.83
+  ],
+  "base_airlight_min_range": [
+    0.64,
+    0.71
+  ],
+  "beta_range": [
+    0.78,
+    1.18
+  ],
+  "color_family_prob": {
+    "gray_cool": 0.78,
+    "neutral_gray": 0.18,
+    "pink_light": 0.02,
+    "warm_light": 0.02
+  },
+  "dense_veil_prob": 0.48,
+  "detail_attenuation_prob": 0.72,
+  "direction_id_prob": {
+    "4": 0.06,
+    "6": 0.02,
+    "7": 0.02,
+    "9": 0.9
+  },
+  "global_tint_mode": "blue",
+  "global_tint_scale_range": [
+    0.28,
+    0.7
+  ],
+  "graydark_prob": 0.04,
+  "haze_level": "medium",
+  "local_tint_mode": "neutral",
+  "local_tint_scale_range": [
+    0.0,
+    0.015
+  ],
+  "profile": "rssd300_005_grayblue_uniform_v2",
+  "tint_mode": "blue"
+}

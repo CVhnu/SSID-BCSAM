@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Editors and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Datasets and experiment outputs
+examples/input/
+examples/output/
+datasets/
+outputs/
+runs/
+results/
+logs/
+benchmark_logs/
+complexity_logs/
+data/*.h5
+data/*.hdf5
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+pretrained/
+checkpoints/
+
+# Archives and local temporary files
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.log
+*.tmp
+*.bak
+*.bak_*

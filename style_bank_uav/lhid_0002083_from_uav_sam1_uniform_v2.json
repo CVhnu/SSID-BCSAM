@@ -1,0 +1,42 @@
+{
+  "base_airlight_max_range": [
+    0.75,
+    0.81
+  ],
+  "base_airlight_min_range": [
+    0.62,
+    0.67
+  ],
+  "beta_range": [
+    1.57,
+    2.17
+  ],
+  "color_family_prob": {
+    "gray_cool": 0.06,
+    "neutral_gray": 0.18,
+    "pink_light": 0.7,
+    "warm_light": 0.06
+  },
+  "dense_veil_prob": 0.7,
+  "detail_attenuation_prob": 0.9,
+  "direction_id_prob": {
+    "3": 0.03,
+    "4": 0.03,
+    "6": 0.04,
+    "9": 0.9
+  },
+  "global_tint_mode": "pink",
+  "global_tint_scale_range": [
+    0.011,
+    0.024
+  ],
+  "graydark_prob": 0.08,
+  "haze_level": "thick",
+  "local_tint_mode": "neutral",
+  "local_tint_scale_range": [
+    0.003,
+    0.01
+  ],
+  "profile": "uav_sam1_lhid_0002083_uniform_v2",
+  "tint_mode": "pink"
+}

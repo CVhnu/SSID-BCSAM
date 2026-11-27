@@ -1,0 +1,321 @@
+{
+  "paths": {
+    "ssid_code_root": "..",
+    "iqa_pytorch_root": "../external/IQA-PyTorch",
+    "output_root": "examples/output/SSID_CAB_CSAM_h24_g005_22weights_RRSHID_LHID_no_fid"
+  },
+  "runtime": {
+    "device": "cuda:0"
+  },
+  "models": {
+    "ssid_cab_csam": {
+      "module_file": "model_cab_csam_l1_evalfix.py",
+      "class_name": "DehazeNet",
+      "constructor": "config",
+      "config_path": "configs/latest.yaml",
+      "config_overrides": {
+        "use_csam": true,
+        "csam_hidden_channels": 24,
+        "csam_gamma_init": 0.005,
+        "csam_gamma_max": 0.08,
+        "csam_aux_w": 0.5,
+        "csam_color_w": 0.5,
+        "csam_luma_w": 0.25,
+        "inference_only": true
+      },
+      "inference_method": "sample",
+      "input_range": "minus1_1",
+      "output_range": "minus1_1",
+      "checkpoint_target": "generator",
+      "generator_attribute": "gen",
+      "strict_load": true
+    }
+  },
+  "checkpoints": [
+    {
+      "label": "gen_00002471",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00002471.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00002471"
+    },
+    {
+      "label": "gen_00002560",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00002560.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00002560"
+    },
+    {
+      "label": "gen_00002718",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00002718.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00002718"
+    },
+    {
+      "label": "gen_00002965",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00002965.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00002965"
+    },
+    {
+      "label": "gen_00003200",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00003200.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00003200"
+    },
+    {
+      "label": "gen_00003212",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00003212.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00003212"
+    },
+    {
+      "label": "gen_00003459",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00003459.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00003459"
+    },
+    {
+      "label": "gen_00003706",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00003706.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00003706"
+    },
+    {
+      "label": "gen_00003840",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00003840.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00003840"
+    },
+    {
+      "label": "gen_00003953",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00003953.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00003953"
+    },
+    {
+      "label": "gen_00004200",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00004200.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00004200"
+    },
+    {
+      "label": "gen_00004447",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00004447.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00004447"
+    },
+    {
+      "label": "gen_00004480",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00004480.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00004480"
+    },
+    {
+      "label": "gen_00004694",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00004694.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00004694"
+    },
+    {
+      "label": "gen_00004941",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00004941.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00004941"
+    },
+    {
+      "label": "gen_00005120",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00005120.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00005120"
+    },
+    {
+      "label": "gen_00005188",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00005188.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00005188"
+    },
+    {
+      "label": "gen_00005435",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00005435.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00005435"
+    },
+    {
+      "label": "gen_00005682",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00005682.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00005682"
+    },
+    {
+      "label": "gen_00005760",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00005760.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00005760"
+    },
+    {
+      "label": "gen_00005929",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00005929.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00005929"
+    },
+    {
+      "label": "gen_00006176",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_00006176.pt",
+      "enabled": true,
+      "notes": "SSID + CSAM h24 g0.005 checkpoint gen_00006176"
+    }
+  ],
+  "inference": {
+    "inference_size": 0,
+    "preserve_input_size": true,
+    "pad_multiple": 8,
+    "use_amp": false,
+    "progress_every": 25,
+    "tile_size": 512,
+    "tile_overlap": 64,
+    "tile_trigger_pixels": 1048576,
+    "tile_min_size": 128,
+    "auto_tile_on_oom": true,
+    "force_tiled": false,
+    "tile_progress": false
+  },
+  "metrics": {
+    "fr_metrics": [
+      "psnr",
+      "ssim",
+      "ms_ssim",
+      "lpips",
+      "dists",
+      "fsim",
+      "vif",
+      "gmsd"
+    ],
+    "nr_metrics": [
+      "niqe",
+      "brisque",
+      "musiq"
+    ],
+    "nr_domains": [
+      "dehazed"
+    ],
+    "include_exact_paper_metrics_when_available": false,
+    "enable_fid": false,
+    "progress_every": 25
+  },
+  "datasets": [
+    {
+      "name": "RRSHID_thin",
+      "group": "RRSHID",
+      "subset": "thin",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/RRSHID/thin_fog/test/hazy",
+        "examples/input/RRSHID/thin_fog/val/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/RRSHID/thin_fog/test/GT",
+        "examples/input/RRSHID/thin_fog/test/gt",
+        "examples/input/RRSHID/thin_fog/test/clear",
+        "examples/input/RRSHID/thin_fog/val/GT"
+      ],
+      "pairing_mode": "auto",
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "RRSHID_moderate",
+      "group": "RRSHID",
+      "subset": "moderate",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/RRSHID/moderate_fog/test/hazy",
+        "examples/input/RRSHID/moderate_fog/val/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/RRSHID/moderate_fog/test/GT",
+        "examples/input/RRSHID/moderate_fog/test/gt",
+        "examples/input/RRSHID/moderate_fog/test/clear",
+        "examples/input/RRSHID/moderate_fog/val/GT"
+      ],
+      "pairing_mode": "auto",
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "RRSHID_thick",
+      "group": "RRSHID",
+      "subset": "thick",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/RRSHID/thick_fog/test/hazy",
+        "examples/input/RRSHID/thick_fog/val/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/RRSHID/thick_fog/test/GT",
+        "examples/input/RRSHID/thick_fog/test/gt",
+        "examples/input/RRSHID/thick_fog/test/clear",
+        "examples/input/RRSHID/thick_fog/val/GT"
+      ],
+      "pairing_mode": "auto",
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "LHID_TestA",
+      "group": "LHID",
+      "subset": "TestA",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/LHID_paired_same_name/TestingSet/TestA/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/LHID_paired_same_name/TestingSet/TestA/clear"
+      ],
+      "pairing_mode": "auto",
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "LHID_TestB",
+      "group": "LHID",
+      "subset": "TestB",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/LHID_paired_same_name/TestingSet/TestB/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/LHID_paired_same_name/TestingSet/TestB/clear"
+      ],
+      "pairing_mode": "auto",
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    }
+  ]
+}

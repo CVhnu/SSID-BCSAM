@@ -1,0 +1,178 @@
+{
+  "paths": {
+    "ssid_code_root": "../..",
+    "iqa_pytorch_root": "../../external/IQA-PyTorch",
+    "output_root": "examples/output/dehazing_real_benchmarks"
+  },
+  "runtime": {
+    "device": "cuda:0"
+  },
+  "models": {
+    "ssid_cab_csam": {
+      "module_file": "model_cab_csam_l1_evalfix.py",
+      "class_name": "DehazeNet",
+      "constructor": "config",
+      "config_path": "configs/latest.yaml",
+      "config_overrides": {
+        "use_csam": true,
+        "csam_hidden_channels": 24,
+        "csam_gamma_init": 0.005,
+        "csam_gamma_max": 0.08,
+        "csam_aux_w": 0.5,
+        "csam_color_w": 0.5,
+        "csam_luma_w": 0.25,
+        "inference_only": true
+      },
+      "inference_method": "sample",
+      "output_range": "minus1_1",
+      "checkpoint_target": "generator",
+      "generator_attribute": "gen",
+      "strict_load": false
+    }
+  },
+  "checkpoints": [
+    {
+      "label": "best_psnr",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_best_val_psnr.pt",
+      "enabled": true
+    },
+    {
+      "label": "best_ssim",
+      "model": "ssid_cab_csam",
+      "path": "examples/output/training_runs/checkpoints/SSID_CAB_CSAM_h24_g005/checkpoints/gen_best_val_ssim.pt",
+      "enabled": true
+    }
+  ],
+  "inference": {
+    "inference_size": 256,
+    "pad_multiple": 4,
+    "use_amp": false,
+    "progress_every": 25
+  },
+  "metrics": {
+    "fr_metrics": [
+      "psnr",
+      "ssim",
+      "ms_ssim",
+      "lpips",
+      "dists",
+      "fsim",
+      "vif",
+      "gmsd"
+    ],
+    "nr_metrics": [
+      "niqe",
+      "brisque",
+      "musiq",
+      "clipiqa",
+      "topiq_nr"
+    ],
+    "nr_domains": [
+      "dehazed",
+      "hazy",
+      "gt"
+    ],
+    "include_exact_paper_metrics_when_available": true,
+    "enable_fid": true,
+    "progress_every": 25
+  },
+  "datasets": [
+    {
+      "name": "RRSHID_thin",
+      "group": "RRSHID",
+      "subset": "thin",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/RRSHID/thin_fog/test/hazy",
+        "examples/input/RRSHID/thin_fog/val/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/RRSHID/thin_fog/test/GT",
+        "examples/input/RRSHID/thin_fog/test/gt",
+        "examples/input/RRSHID/thin_fog/test/clear",
+        "examples/input/RRSHID/thin_fog/val/GT"
+      ],
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "RRSHID_moderate",
+      "group": "RRSHID",
+      "subset": "moderate",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/RRSHID/moderate_fog/test/hazy",
+        "examples/input/RRSHID/moderate_fog/val/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/RRSHID/moderate_fog/test/GT",
+        "examples/input/RRSHID/moderate_fog/test/gt",
+        "examples/input/RRSHID/moderate_fog/test/clear",
+        "examples/input/RRSHID/moderate_fog/val/GT"
+      ],
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "RRSHID_thick",
+      "group": "RRSHID",
+      "subset": "thick",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/RRSHID/thick_fog/test/hazy",
+        "examples/input/RRSHID/thick_fog/val/hazy"
+      ],
+      "target_dir_candidates": [
+        "examples/input/RRSHID/thick_fog/test/GT",
+        "examples/input/RRSHID/thick_fog/test/gt",
+        "examples/input/RRSHID/thick_fog/test/clear",
+        "examples/input/RRSHID/thick_fog/val/GT"
+      ],
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "RICE1",
+      "group": "RICE1",
+      "subset": "all",
+      "mode": "paired",
+      "input_dir_candidates": [
+        "examples/input/RICE1/cloud"
+      ],
+      "target_dir_candidates": [
+        "examples/input/RICE1/label"
+      ],
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "RealOutdoorUAV",
+      "group": "RealOutdoorUAV",
+      "subset": "all",
+      "mode": "unpaired",
+      "input_dir_candidates": [
+        "examples/input/Real-outdoor-UAV-remote-sensing-hazy-dataset/samples"
+      ],
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    },
+    {
+      "name": "RSSD300",
+      "group": "RSSD300",
+      "subset": "all",
+      "mode": "unpaired",
+      "input_dir_candidates": [
+        "examples/input/RSSD300"
+      ],
+      "recursive": true,
+      "max_images": -1,
+      "enabled": true
+    }
+  ]
+}

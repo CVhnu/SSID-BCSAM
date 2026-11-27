@@ -1,0 +1,42 @@
+{
+  "base_airlight_max_range": [
+    0.76,
+    0.86
+  ],
+  "base_airlight_min_range": [
+    0.64,
+    0.72
+  ],
+  "beta_range": [
+    1.45,
+    1.85
+  ],
+  "color_family_prob": {
+    "gray_cool": 0.08,
+    "neutral_gray": 0.24,
+    "pink_light": 0.44,
+    "warm_light": 0.24
+  },
+  "dense_veil_prob": 0.44,
+  "detail_attenuation_prob": 0.56,
+  "direction_id_prob": {
+    "3": 0.18,
+    "5": 0.18,
+    "8": 0.26,
+    "9": 0.38
+  },
+  "global_tint_mode": "dust_red",
+  "global_tint_scale_range": [
+    0.55,
+    1.05
+  ],
+  "graydark_prob": 0.1,
+  "haze_level": "medium",
+  "local_tint_mode": "pink",
+  "local_tint_scale_range": [
+    0.08,
+    0.28
+  ],
+  "profile": "rrshid_moderate_118_redder_v1",
+  "tint_mode": "pink"
+}

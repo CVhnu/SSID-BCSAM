@@ -1,0 +1,34 @@
+{
+  "profile": "rrshid_thin_1633_warmpink_v4_more_red",
+  "haze_level": "thin",
+
+  "beta_range": [1.24, 1.56],
+
+  "base_airlight_min_range": [0.56, 0.64],
+  "base_airlight_max_range": [0.68, 0.78],
+
+  "color_family_prob": {
+    "pink_light": 0.44,
+    "warm_light": 0.38,
+    "neutral_gray": 0.10,
+    "gray_cool": 0.08
+  },
+
+  "direction_id_prob": {
+    "9": 0.46,
+    "2": 0.24,
+    "5": 0.16,
+    "7": 0.14
+  },
+
+  "tint_mode": "dust_red",
+  "global_tint_mode": "dust_red",
+  "local_tint_mode": "dust_red",
+
+  "global_tint_scale_range": [1.85, 2.35],
+  "local_tint_scale_range": [0.95, 1.40],
+
+  "dense_veil_prob": 0.44,
+  "detail_attenuation_prob": 0.44,
+  "graydark_prob": 0.00
+}
