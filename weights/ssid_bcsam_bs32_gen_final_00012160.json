@@ -1,6 +1,0 @@
-{
-  "run": "SSID_CAB_CSAM_h24_g005_bs32",
-  "iteration": 12160,
-  "selection": "final generator checkpoint",
-  "note": "No validation-selected metadata is attached to this final checkpoint."
-}

@@ -232,11 +232,28 @@ class DehazeNet(nn.Module):
             for parameter in self.gen.csam_color_head.parameters():
                 parameter.requires_grad_(False)
 
+        # Inference only needs the generator. This avoids initializing the
+        # discriminator, VGG loss, optimizers and schedulers in test-only jobs.
+        self.inference_only = bool(hyperparameters.get("inference_only", False))
+        if self.inference_only:
+            self.dis = None
+            self.VggLoss = None
+            self.dis_opt = None
+            self.gen_opt = None
+            self.dis_scheduler = None
+            self.gen_scheduler = None
+            return
+
         self.dis = MsImageDis(3, hyperparameters["dis"], fp16=False)
         self.VggLoss = VGGLoss()
 
-        beta1 = hyperparameters["beta1"]
-        beta2 = hyperparameters["beta2"]
+        # YAML may parse beta1 as int while beta2 is float. Adam requires
+        # both beta values to have the same numeric type.
+        lr_g = float(lr_g)
+        lr_d = float(lr_d)
+        beta1 = float(hyperparameters["beta1"])
+        beta2 = float(hyperparameters["beta2"])
+        weight_decay = float(hyperparameters["weight_decay"])
         dis_params = list(self.dis.parameters())
         gen_params = list(self.gen.parameters())
 
@@ -244,13 +261,13 @@ class DehazeNet(nn.Module):
             [p for p in dis_params if p.requires_grad],
             lr=lr_d,
             betas=(beta1, beta2),
-            weight_decay=hyperparameters["weight_decay"],
+            weight_decay=weight_decay,
         )
         self.gen_opt = torch.optim.Adam(
             [p for p in gen_params if p.requires_grad],
             lr=lr_g,
             betas=(beta1, beta2),
-            weight_decay=hyperparameters["weight_decay"],
+            weight_decay=weight_decay,
         )
 
         self.dis_scheduler = get_scheduler(self.dis_opt, hyperparameters)
@@ -285,12 +302,28 @@ class DehazeNet(nn.Module):
         diff = input - target.detach()
         return torch.mean(torch.abs(diff[:]))
 
+    @staticmethod
+    def _match_spatial_size(image, reference):
+        """Match decoder output size when encoder/decoder rounding differs."""
+        target_size = reference.shape[-2:]
+        if image.shape[-2:] == target_size:
+            return image
+        return F.interpolate(
+            image,
+            size=target_size,
+            mode="bilinear",
+            align_corners=False,
+        )
+
     def _dehaze_forward(self, pseudo_hazy):
         encoded = self.gen.encode(pseudo_hazy)
         coarse = self.gen.decode(encoded)
+        coarse = self._match_spatial_size(coarse, pseudo_hazy)
+
         fusion_input = torch.cat((pseudo_hazy, coarse), dim=1)
         attention_feature = self.gen.coordattention(fusion_input)
         base_dehazed = self.gen.refine(attention_feature)
+        base_dehazed = self._match_spatial_size(base_dehazed, pseudo_hazy)
 
         if self.use_csam:
             final_dehazed, fake_image = self.gen.csam_color_head(base_dehazed)
@@ -298,6 +331,8 @@ class DehazeNet(nn.Module):
             final_dehazed = base_dehazed
             fake_image = base_dehazed
 
+        final_dehazed = self._match_spatial_size(final_dehazed, pseudo_hazy)
+        fake_image = self._match_spatial_size(fake_image, pseudo_hazy)
         return final_dehazed, base_dehazed, fake_image
 
     def forward(self, clear, pseudo_hazy, hyperparameters, t_map=None):

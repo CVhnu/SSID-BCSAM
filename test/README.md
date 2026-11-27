@@ -1,87 +1,81 @@
 # PSNR / SSIM / FSIM 测试
 
-本目录只保留主模型的 PSNR、SSIM、FSIM 三项评估。
+测试目录现在只保留一个 Python 入口：`evaluate.py`。它复用主模型
+`models/model_cab_csam_l1.py` 的 `inference_only=True` 分支，不需要额外的
+推理模型副本、旧评估核心或权重检查脚本。
 
 ## 文件
 
 ```text
 test/
-├── evaluate_bs32_rrshid_lhid.py    # 主测试入口
-├── evaluate_csam_benchmarks.py      # 推理与指标评估核心
-├── model_cab_csam_l1_evalfix.py     # 仅推理版主模型
-├── check_csam_checkpoints.py        # 权重严格加载检查
-├── eval_config.json                 # 三指标参考配置
+├── evaluate.py       # 唯一测试代码
+├── eval_config.json  # 数据集、权重和指标配置
 └── README.md
 ```
 
-## 默认权重
+## 权重
+
+只使用：
 
 ```text
 weights/ssid_bcsam_bs32_gen_best_psnr.pt
 ```
 
-## 先检查三个权重
+该权重是主实验按验证集 PSNR 选出的最终权重（epoch 16 / iteration 2720）。
+
+## 权重检查
 
 ```bash
 cd /path/to/SSID-BCSAM
-
-python -u test/evaluate_bs32_rrshid_lhid.py   --weights     best_psnr=weights/ssid_bcsam_bs32_gen_best_psnr.pt     best_ssim=weights/ssid_bcsam_bs32_gen_best_ssim.pt     final=weights/ssid_bcsam_bs32_gen_final_00012160.pt   --check-only
+python -u test/evaluate.py --check-only --device cpu
 ```
-
-该命令不计算指标，只验证模型结构和权重是否严格匹配。
 
 ## 少量图片测试
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python -u test/evaluate_bs32_rrshid_lhid.py   --max-images 5   --output-root outputs/smoke_psnr_ssim_fsim
+CUDA_VISIBLE_DEVICES=0 python -u test/evaluate.py   --max-images 5   --output-root outputs/smoke_psnr_ssim_fsim
 ```
 
 ## 完整测试
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python -u test/evaluate_bs32_rrshid_lhid.py   --weights     best_psnr=weights/ssid_bcsam_bs32_gen_best_psnr.pt     best_ssim=weights/ssid_bcsam_bs32_gen_best_ssim.pt     final=weights/ssid_bcsam_bs32_gen_final_00012160.pt   --resume
+CUDA_VISIBLE_DEVICES=0 python -u test/evaluate.py --resume
 ```
 
-默认输出目录：
+## 只做推理或只算指标
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python -u test/evaluate.py --stage inference --resume
+CUDA_VISIBLE_DEVICES=0 python -u test/evaluate.py --stage metrics
+```
+
+## 配置
+
+`eval_config.json` 默认包含：
+
+- 权重：`weights/ssid_bcsam_bs32_gen_best_psnr.pt`
+- 指标：`psnr`、`ssim`、`fsim`
+- 数据集：RRSHID thin/moderate/thick、LHID TestA/TestB
+
+测试数据放在：
+
+```text
+examples/input/RRSHID/...
+examples/input/LHID_paired_same_name/...
+```
+
+PyIQA 默认从 `external/IQA-PyTorch/` 导入，也可通过 `--iqa-root` 指定。
+
+## 输出
 
 ```text
 outputs/SSID_CAB_CSAM_bs32_RRSHID_LHID_PSNR_SSIM_FSIM/
+├── run_config.json
+├── inference_manifest.csv
+├── dehazed/<dataset>/*.png
+└── metrics/
+    ├── per_image_metrics.csv
+    └── summary_metrics.csv
 ```
 
-## 测试数据目录
-
-```text
-examples/input/RRSHID/thin_fog/test/{hazy,GT|gt|clear}
-examples/input/RRSHID/moderate_fog/test/{hazy,GT|gt|clear}
-examples/input/RRSHID/thick_fog/test/{hazy,GT|gt|clear}
-examples/input/LHID_paired_same_name/TestingSet/TestA/{hazy,clear}
-examples/input/LHID_paired_same_name/TestingSet/TestB/{hazy,clear}
-```
-
-只允许测试集，不回退到验证集。
-
-## PyIQA
-
-默认路径：
-
-```text
-external/IQA-PyTorch/
-```
-
-也可以显式指定：
-
-```bash
-python -u test/evaluate_bs32_rrshid_lhid.py   --iqa-root /path/to/IQA-PyTorch
-```
-
-## 指标
-
-仅使用 PyIQA 的：
-
-```text
-psnr
-ssim
-fsim
-```
-
-不计算 NIQE、BRISQUE、MUSIQ、LPIPS、DISTS、FID 或其他指标。
+只计算 PSNR、SSIM、FSIM，不计算其他指标。
