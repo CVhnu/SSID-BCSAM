@@ -42,17 +42,53 @@ PAIRING_SUFFIXES = (
     "_input", "-input", "_gt", "-gt", "_clear", "-clear", "_clean", "-clean",
 )
 
+DEFAULT_CONFIG = {
+    "weight": "weights/ssid_bcsam_final.pt",
+    "iqa_root": "external/IQA-PyTorch",
+    "data_root": "examples/input",
+    "output_root": "outputs/SSID_CAB_CSAM_bs32_RRSHID_LHID_PSNR_SSIM_FSIM",
+    "model_config": "configs/latest.yaml",
+    "device": "cuda:0",
+    "metrics": ["psnr", "ssim", "fsim"],
+    "datasets": [
+        {
+            "name": "RRSHID_thin",
+            "hazy_dir": "RRSHID/thin_fog/test/hazy",
+            "target_dirs": ["RRSHID/thin_fog/test/GT", "RRSHID/thin_fog/test/gt", "RRSHID/thin_fog/test/clear"],
+        },
+        {
+            "name": "RRSHID_moderate",
+            "hazy_dir": "RRSHID/moderate_fog/test/hazy",
+            "target_dirs": ["RRSHID/moderate_fog/test/GT", "RRSHID/moderate_fog/test/gt", "RRSHID/moderate_fog/test/clear"],
+        },
+        {
+            "name": "RRSHID_thick",
+            "hazy_dir": "RRSHID/thick_fog/test/hazy",
+            "target_dirs": ["RRSHID/thick_fog/test/GT", "RRSHID/thick_fog/test/gt", "RRSHID/thick_fog/test/clear"],
+        },
+        {
+            "name": "LHID_TestA",
+            "hazy_dir": "LHID_paired_same_name/TestingSet/TestA/hazy",
+            "target_dirs": ["LHID_paired_same_name/TestingSet/TestA/clear"],
+        },
+        {
+            "name": "LHID_TestB",
+            "hazy_dir": "LHID_paired_same_name/TestingSet/TestB/hazy",
+            "target_dirs": ["LHID_paired_same_name/TestingSet/TestB/clear"],
+        },
+    ],
+}
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
         description="SSID-BCSAM PSNR/SSIM/FSIM evaluation.",
     )
-    parser.add_argument("--config", default=str(test_dir_config()), help="Evaluation JSON config.")
-    parser.add_argument("--weight", default=None, help="Checkpoint path; overrides JSON config.")
-    parser.add_argument("--iqa-root", default=None, help="IQA-PyTorch root; overrides JSON config.")
-    parser.add_argument("--data-root", default=None, help="Dataset root; overrides JSON config.")
-    parser.add_argument("--output-root", default=None, help="Output root; overrides JSON config.")
+    parser.add_argument("--weight", default=None, help="Checkpoint path; overrides the built-in default.")
+    parser.add_argument("--iqa-root", default=None, help="IQA-PyTorch root; overrides the built-in default.")
+    parser.add_argument("--data-root", default=None, help="Dataset root; overrides the built-in default.")
+    parser.add_argument("--output-root", default=None, help="Output root; overrides the built-in default.")
     parser.add_argument("--device", default=None, help="cuda:0, cuda, or cpu.")
     parser.add_argument("--stage", choices=("all", "inference", "metrics"), default="all")
     parser.add_argument("--only-datasets", nargs="+", default=None, help="Subset of configured datasets.")
@@ -64,17 +100,9 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def test_dir_config() -> Path:
-    return Path(__file__).resolve().with_name("eval_config.json")
-
-
 def resolve_path(value: str | Path, base: Path = REPO_ROOT) -> Path:
     path = Path(value).expanduser()
     return (path if path.is_absolute() else base / path).resolve()
-
-
-def load_json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def normalize_stem(stem: str) -> str:
@@ -306,8 +334,7 @@ def evaluate_metrics(rows: list[dict], device: torch.device, iqa_root: Path | No
 
 def main() -> int:
     args = parse_args()
-    config_path = resolve_path(args.config)
-    config = load_json(config_path)
+    config = DEFAULT_CONFIG
     data_root = resolve_path(args.data_root or config["data_root"])
     output_root = resolve_path(args.output_root or config["output_root"])
     weight = resolve_path(args.weight or config["weight"])

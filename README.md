@@ -1,21 +1,12 @@
 # SSID-BCSAM
 
-Core research code for **SSID-BCSAM**, an image-dehazing model that combines the
+Core research code for **SSID-BCSAM**, an image-dehazing model combining the
 SSID backbone with a **B-CSAM** color-calibration head.
 
-This repository intentionally keeps only:
+The repository keeps the main network, haze synthesizer, training code, the
+final selected model weight, and one PSNR/SSIM/FSIM test script.
 
-- the main SSID-BCSAM network;
-- the haze synthesizer and style-fitting tool;
-- the final validation-selected main-model weight;
-- PSNR / SSIM / FSIM evaluation;
-- JSON style parameters and evaluation config;
-- training and one-file test code.
-
-Datasets, generated images, logs, benchmark outputs, additional weights,
-ablation models, and unrelated experiments are not included.
-
-## Repository structure
+## Structure
 
 ```text
 SSID-BCSAM/
@@ -25,30 +16,25 @@ SSID-BCSAM/
 ├── gcl/
 ├── models/model_cab_csam_l1.py
 ├── style_banks/
-├── test/
-│   ├── evaluate.py
-│   ├── eval_config.json
-│   └── README.md
+├── test/evaluate.py
 ├── tools/haze_fitting/
 ├── training/train_cab_csam_l1_monitor.py
-└── weights/
-    ├── ssid_bcsam_bs32_gen_best_psnr.pt
-    ├── ssid_bcsam_bs32_gen_best_psnr.json
-    ├── README.md
-    └── SHA256SUMS
+└── weights/ssid_bcsam_final.pt
 ```
 
-## Included weight
+`test/` contains exactly one file: the test code. `weights/` contains exactly
+one file: the actual model weight.
 
-Only this checkpoint is included:
+## Final weight
 
 ```text
-weights/ssid_bcsam_bs32_gen_best_psnr.pt
+weights/ssid_bcsam_final.pt
 ```
 
-It is the final weight selected by validation PSNR for the main BS32 run:
+This is the main BS32 checkpoint selected by validation PSNR:
 
 ```text
+source:       gen_best_val_psnr.pt
 epoch:        16
 iteration:    2720
 average PSNR: 20.41495278
@@ -56,8 +42,7 @@ average SSIM: 0.54885433
 images:       308
 ```
 
-These values are validation metrics, not test-set results. The last-iteration
-checkpoint and the separate best-SSIM checkpoint are not included.
+The validation metrics are not test-set results.
 
 ## Installation
 
@@ -65,19 +50,13 @@ checkpoint and the separate best-SSIM checkpoint are not included.
 python -m pip install -r requirements.txt
 ```
 
-Training requires a CUDA GPU because the original VGG perceptual loss is
-initialized on CUDA. Inference and testing can run on CPU, although CUDA is
+Training requires a CUDA GPU. Inference can run on CPU, although CUDA is
 recommended.
 
-For testing, clone IQA-PyTorch to:
+For testing, clone IQA-PyTorch to `external/IQA-PyTorch/`, or pass
+`--iqa-root /path/to/IQA-PyTorch`.
 
-```text
-external/IQA-PyTorch/
-```
-
-or pass `--iqa-root /path/to/IQA-PyTorch`.
-
-## Expected test data layout
+## Test data layout
 
 ```text
 examples/input/
@@ -90,13 +69,7 @@ examples/input/
     └── TestB/{hazy,clear}
 ```
 
-## Test: PSNR / SSIM / FSIM
-
-The test code is now a single file:
-
-```text
-test/evaluate.py
-```
+## PSNR / SSIM / FSIM
 
 Check the final weight without datasets:
 
@@ -104,7 +77,7 @@ Check the final weight without datasets:
 python -u test/evaluate.py --check-only --device cpu
 ```
 
-Run a five-image smoke test:
+Five-image smoke test:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python -u test/evaluate.py \
@@ -112,7 +85,7 @@ CUDA_VISIBLE_DEVICES=0 python -u test/evaluate.py \
   --output-root outputs/smoke_psnr_ssim_fsim
 ```
 
-Run the complete evaluation:
+Full test:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python -u test/evaluate.py --resume
@@ -129,8 +102,6 @@ outputs/SSID_CAB_CSAM_bs32_RRSHID_LHID_PSNR_SSIM_FSIM/
     ├── per_image_metrics.csv
     └── summary_metrics.csv
 ```
-
-See `test/README.md` for details.
 
 ## Training
 
@@ -149,8 +120,8 @@ python -u training/train_cab_csam_l1_monitor.py \
   --epochs 300
 ```
 
-The main model also supports `inference_only=True`, which skips the
-discriminator, VGG loss, optimizers, and schedulers for evaluation.
+The main model supports `inference_only=True`, which skips the discriminator,
+VGG loss, optimizers, and schedulers during testing.
 
 ## Haze synthesis
 
@@ -161,26 +132,7 @@ python data_generation/make_ssid_offline_dataset.py --help
 python tools/haze_fitting/fit_params_and_generate_variants.py --help
 ```
 
-The JSON files in `style_banks/` are haze-style parameters. For example:
-
-```bash
-python data_generation/make_realstyle_mixed_dataset_from_json.py \
-  --style_bank_rrshid_thin style_banks/rrshid_thin \
-  --style_bank_rrshid_moderate style_banks/rrshid_moderate \
-  --style_bank_rrshid_thick style_banks/rrshid_thick \
-  --style_json_uav style_banks/uav/lhid_0002083_from_uav_sam1_uniform_v2.json \
-  --style_json_rssd300 style_banks/rssd300/rssd300_005_grayblue_uniform_v2.json \
-  --help
-```
-
-Remove the trailing `--help` and provide the required input/output arguments
-shown by the help message.
-
-## JSON files
-
-- `style_banks/**/*.json`: haze synthesis parameters.
-- `weights/ssid_bcsam_bs32_gen_best_psnr.json`: selected-weight metadata.
-- `test/eval_config.json`: dataset, weight, and PSNR/SSIM/FSIM configuration.
+The JSON files in `style_banks/` are haze synthesis parameters.
 
 ## License
 
